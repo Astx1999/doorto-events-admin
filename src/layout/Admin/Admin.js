@@ -10,6 +10,7 @@ import ScanUserEntry from "./ScanUserEntery";
 import QrCodeIcon from "@mui/icons-material/QrCode";
 import PersonIcon from "@mui/icons-material/Person";
 import CustomLayout from "./components/CustomAppBar/CustomAppBar";
+import { theme } from "../../theme";
 
 const AdminPage = () => {
   const [dataProvider, setDataProvider] = useState(null);
@@ -18,10 +19,7 @@ const AdminPage = () => {
   const accessToken = localStorage.getItem("accessToken");
   const refreshToken = localStorage.getItem("refreshToken");
   const isLoginRoute = location.pathname === "/login";
-
-  if (!isLoginRoute && !accessToken && !refreshToken) {
-    return <Navigate to="/login" replace />;
-  }
+  const shouldRedirectToLogin = !isLoginRoute && !accessToken && !refreshToken;
 
   useEffect(() => {
     const buildDataProvider = async () => {
@@ -44,6 +42,10 @@ const AdminPage = () => {
     buildDataProvider();
   }, []);
 
+  if (shouldRedirectToLogin) {
+    return <Navigate to="/login" replace />;
+  }
+
   if (!dataProvider) return <p>Loading...</p>;
 
   const userRole = localStorage.getItem("userRole");
@@ -54,6 +56,7 @@ const AdminPage = () => {
       loginPage={LoginPage}
       authProvider={authProvider}
       layout={CustomLayout}
+      theme={theme}
     >
       {userRole === "manager" && (
         <>

@@ -67,9 +67,10 @@
     background: #f4f4f4;
   }
 
-  .css-sghohy-MuiButtonBase-root-MuiButton-root,
-  .MuiButton-colorSecondary {
+  .css-1su4v6p-MuiButtonBase-root-MuiButton-root,
+  .MuiButton-colorSecondary,  .MuiButton-containedSecondary {
     background: #fca508 !important;
+    background-color: #fca508 !important;
     color: #032e42 !important;
     box-shadow: none !important;
     font-weight: bold !important;

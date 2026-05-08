@@ -106,12 +106,14 @@ const VisitorEventBanner = ({ type }) => {
 export const VisitorEdit = (props) => {
   const navigate = useNavigate();
   const notify = useNotify();
-  const { data: visitorInterestsData } = useQuery(GET_VISITOR_INTERESTS);
+  const { data: visitorInterestsData } = useQuery(GET_VISITOR_INTERESTS, {
+    client: authClient,
+  });
   const [, setInterestsTranslations] = useState({});
   const [updateVisitorMutation] = useMutation(UPDATE_VISITOR, {
     client: authClient,
   });
-  const { data: typesData } = useQuery(GET_TYPES);
+  const { data: typesData } = useQuery(GET_TYPES, { client: authClient });
 
   const VisitorType =
     typesData?.types

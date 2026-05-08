@@ -20,7 +20,7 @@ import { authClient } from "../../../apolloClient";
 
 export const ExhibitorCreate = (props) => {
   const navigate = useNavigate();
-  const { data: zonesData } = useQuery(GET_ZONES);
+  const { data: zonesData } = useQuery(GET_ZONES, { client: authClient });
   const [addExhibitor, { loading: mutationLoading }] = useMutation(
     ADD_EXHIBITOR,
     { client: authClient }

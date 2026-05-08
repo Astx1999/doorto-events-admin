@@ -198,7 +198,7 @@ export const VisitorList = (props) => {
       <Button
         onClick={() => setIsDialogOpen(true)}
         color="secondary"
-        style={{ marginTop: "20px", marginRight: "20px", marginBottom: "10px" }}
+        style={{ marginTop: "20px", marginRight: "20px", marginBottom: "10px", background: "#fca508", boxShadow: "none" }}
         variant="contained"
       >
         Scan the QR
@@ -206,7 +206,7 @@ export const VisitorList = (props) => {
       <Button
         onClick={() => redirect("/visitors/create")}
         color="secondary"
-        style={{ marginTop: "20px", marginBottom: "10px" }}
+        style={{ marginTop: "20px", marginBottom: "10px", background: "#fca508", boxShadow: "none" }}
         variant="contained"
       >
         Add New

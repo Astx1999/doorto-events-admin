@@ -28,8 +28,10 @@ const CustomToolbar = (props) => (
 );
 
 export const VisitorCreate = (props) => {
-  const { loading, error, data } = useQuery(GET_VISITOR_INTERESTS);
-  const { data: typesData } = useQuery(GET_TYPES);
+  const { loading, error, data } = useQuery(GET_VISITOR_INTERESTS, {
+    client: authClient,
+  });
+  const { data: typesData } = useQuery(GET_TYPES, { client: authClient });
   const [addVisitor, { loading: mutationLoading }] = useMutation(
     ADD_VISITOR_WITH_TYPE,
     { client: authClient }
