@@ -21,7 +21,12 @@ const AdminPage = () => {
   const isLoginRoute = location.pathname === "/login";
   const shouldRedirectToLogin = !isLoginRoute && !accessToken && !refreshToken;
 
+  // Rebuild when the JWT changes (e.g. after login). A provider built on /login without a token
+  // introspects a reduced schema ("Unknown resource visitors"); refreshing fixed it because the
+  // new mount ran with a token. Keying on accessToken keeps the introspected resources in sync.
   useEffect(() => {
+    let cancelled = false;
+
     const buildDataProvider = async () => {
       const token = localStorage.getItem("accessToken");
       const headers = token ? { Authorization: `Bearer ${token}` } : {};
@@ -37,10 +42,17 @@ const AdminPage = () => {
         }
       );
 
-      setDataProvider(() => provider);
+      if (!cancelled) {
+        setDataProvider(() => provider);
+      }
     };
+
     buildDataProvider();
-  }, []);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [accessToken]);
 
   if (shouldRedirectToLogin) {
     return <Navigate to="/login" replace />;

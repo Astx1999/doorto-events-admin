@@ -7,12 +7,55 @@ const tableHeaderBg = "#f1f2f4";
 const tableOddRowBg = "#f8f8f9";
 
 export const theme = createTheme({
+  palette: {
+    secondary: {
+      main: secondaryMain,
+      dark: secondaryHover,
+      contrastText: secondaryColor,
+    },
+  },
+  typography: {
+    button: {
+      textTransform: "none",
+      fontWeight: 700,
+    },
+  },
   components: {
     MuiPaper: {
       styleOverrides: {
         root: {
           boxShadow: "none",
         },
+      },
+    },
+    RaFilterForm: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          [theme.breakpoints.down("md")]: {
+            flexDirection: "column",
+            alignItems: "stretch",
+            width: "100%",
+            gap: "5px",
+          },
+        }),
+      },
+    },
+    RaFilterFormInput: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          [theme.breakpoints.down("md")]: {
+            width: "100%",
+            maxWidth: "100%",
+            "& .MuiFormControl-root": {
+              width: "100%",
+              maxWidth: "100%",
+            },
+            "& .MuiAutocomplete-root": {
+              width: "100%",
+              maxWidth: "100%",
+            },
+          },
+        }),
       },
     },
     MuiInputLabel: {
@@ -51,23 +94,17 @@ export const theme = createTheme({
         root: {
           boxShadow: "none",
         },
-        containedSecondary: {
-          backgroundColor: secondaryMain,
-          color: secondaryColor,
-          fontWeight: 700,
+        containedSecondary: ({ theme }) => ({
           boxShadow: "none",
           "&:hover": {
-            backgroundColor: secondaryHover,
-            color: secondaryColor,
             boxShadow: "none",
+            backgroundColor: theme.palette.secondary.dark,
           },
           "&.Mui-disabled": {
-            backgroundColor: secondaryMain,
-            color: secondaryColor,
             boxShadow: "none",
             opacity: 0.6,
           },
-        },
+        }),
       },
     },
     MuiTableCell: {
